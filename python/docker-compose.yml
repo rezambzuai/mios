@@ -1,0 +1,20 @@
+services:
+    mios:
+        image: "icly/mios_fr3:demo_15"
+        restart: "no"
+        environment:
+            - verbosity=info
+            - database_port=27005
+            - robot_config=0
+        network_mode: "host"
+        cap_add:
+            - SYS_NICE
+        depends_on:
+            - "mongo"
+    mongo:
+        image: "mongo:4.4.6"
+        ports:
+            - "27005:27017"
+        volumes:
+            - ./localFolder:/data/db
+        command: --quiet --logpath /dev/null
