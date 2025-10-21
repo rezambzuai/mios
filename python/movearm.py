@@ -21,10 +21,11 @@ if __name__ == "__main__":
     ]
     robot = "127.0.0.1"
     for q in q_g:
+        response = call_method(robot, 12000, "set_object", payload={"object": "GoalPose", "q": q.tolist()})
         response = call_method(robot, 12000, "get_state")
         print("positon before move" + str(response["result"]["q"]))
         response = start_task(
-            robot, "MoveToJointPose", parameters={"parameters": {"q_g": q.tolist()}}
+            robot, "MoveToJointPose", parameters={"parameters": {"q_g": q.tolist(), "pose": "GoalPose"}}
         )
         print("respone for start task: " + str(response))
         response = wait_for_task(robot, response["result"]["task_uuid"])
