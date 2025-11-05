@@ -2,7 +2,7 @@ import logging
 from abc import ABCMeta
 from abc import abstractmethod
 from threading import Thread
-from xmlrpc.client import ServerProxy
+
 import socket
 import time
 import numpy as np
@@ -18,7 +18,7 @@ from knowledge_processor.knowledge_manager import KnowledgeManager
 from mongodb_client.mongodb_client import MongoDBClient
 from utils.exception import *
 from services.knowledge import Knowledge
-from rpc_visualization.data_buffer import DataBuffer
+#from rpc_visualization.data_buffer import DataBuffer
 
 logger = logging.getLogger("ml_service")
 
